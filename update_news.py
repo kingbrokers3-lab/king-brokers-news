@@ -27,7 +27,11 @@ def child_text(node, names):
             return el.text.strip()
     return ""
 
-def clean_summary(value):\n    value=re.sub(r"<[^>]+>", " ", value or "")\n    return re.sub(r"\\s+", " ", html.unescape(value)).strip()[:420]\n\ndef item_link(node):
+def clean_summary(value):
+    value=re.sub(r"<[^>]+>", " ", value or "")
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()[:420]
+
+def item_link(node):
     for el in node.iter():
         if local(el.tag) == "link":
             href = el.attrib.get("href")
@@ -56,13 +60,14 @@ def fetch(url, kind):
             if local(node.tag) not in {"item", "entry"}: continue
             title=child_text(node, {"title"})
             date=item_date(node)
+            description=clean_summary(child_text(node, {"description", "summary"}))
             if not title or not date: continue
             image=""
             for el in node.iter():
                 if local(el.tag) in {"content", "thumbnail", "enclosure"} and el.attrib.get("url"):
                     image=el.attrib["url"]; break
             out.append({
-                "title":title, "url":item_link(node), "image":image,
+                "title":title, "description":description, "url":item_link(node), "image":image,
                 "date":date, "tag":kind, "source":urlparse(url).netloc.replace("www.","")
             })
         print(f"{kind}: {len(out)} items from {url}")
