@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch currency, gold and oil RSS feeds for the static King Brokers news site."""
-import json, os, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, html, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
@@ -27,7 +27,7 @@ def child_text(node, names):
             return el.text.strip()
     return ""
 
-def item_link(node):
+def clean_summary(value):\n    value=re.sub(r"<[^>]+>", " ", value or "")\n    return re.sub(r"\\s+", " ", html.unescape(value)).strip()[:420]\n\ndef item_link(node):
     for el in node.iter():
         if local(el.tag) == "link":
             href = el.attrib.get("href")
