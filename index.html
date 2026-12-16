@@ -2,68 +2,100 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>King Brokers – أخبار الأسواق</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1b33">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="KING BROKERS NEWS — أخبار العملات والذهب والنفط والتقويم الاقتصادي.">
+<title>KING BROKERS NEWS | الأسواق العالمية</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#6b7280;--line:#e5e7eb;--gold:#b8860b;--navy:#0b1b33}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0f17;--card:#141a26;--text:#e8ecf3;--muted:#9aa4b5;--line:#232c3d;--gold:#e0b84a;--navy:#060d1a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:1000px;margin:auto;padding:12px}header{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
-header h1{margin:0;font-size:19px}header small{color:#c9d3e6;display:block;font-size:12px}
-.sec{margin:22px 0 10px;font-size:17px;color:var(--gold)}.fb{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.fb button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
-.fb button.on{border-color:var(--gold);color:var(--gold)}.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.nc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;display:block}
-.nc img{width:100%;height:110px;object-fit:cover;display:block;background:var(--navy)}.nc div{padding:10px 12px;font-size:14px}
-.nc small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:1px 7px;margin-inline-end:6px}
-.empty,.live{color:var(--muted);font-size:13px;text-align:center;padding:10px}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
-#cal{min-height:500px;background:var(--card);border-radius:12px;overflow:hidden}
-</style></head>
-<body><div class="wrap">
-<header><div style="font-size:27px">👑</div><div><h1>King Brokers News</h1><small>أخبار العملات والذهب والنفط — تحديث تلقائي</small></div></header>
-<h2 class="sec">📊 التقويم الاقتصادي</h2><div id="cal"></div>
-<h2 class="sec">📰 أخبار الأسواق</h2><div class="fb" id="fb"></div>
-<div class="live" id="lv">جارٍ تحميل الأخبار…</div><div class="ng" id="ng"></div>
-<footer>© King Brokers — مصادر الأخبار تظهر مع كل خبر. البيانات للأغراض المعلوماتية فقط وليست نصيحة استثمارية.</footer>
-</div>
+:root{--bg:#eef1f4;--paper:#fff;--ink:#17212b;--muted:#75808b;--line:#dfe5e9;--navy:#101820;--navy2:#1b2935;--gold:#d5a83b;--green:#17865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.topin{max-width:1240px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}.crown{width:42px;height:42px;border-radius:10px;background:#263746;color:var(--gold);display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{display:block;color:#aebbc5;font-size:11px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:6px;color:#d7e0e6;font-size:13px}.nav a:hover,.nav a.active{background:#293a48;color:#f2c75e}
+.ticker{background:#fff;border-bottom:1px solid var(--line);min-height:52px}.tickerin{max-width:1240px;margin:auto;padding:5px 12px}
+.wrap{max-width:1240px;margin:18px auto;padding:0 14px}.intro{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 0 14px}.intro h2{font-size:19px;margin:0}.intro p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:15px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:15px;box-shadow:0 2px 7px #17212b08}
+.panelhead{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panelhead h3{margin:0;font-size:15px}.eyebrow{font-size:11px;color:var(--muted)}
+#cal{min-height:520px;background:#fff}.calframe{width:100%;height:520px;border:0;display:block}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.filters button{font-family:inherit;font-size:12px;border:1px solid var(--line);background:#f7f9fa;color:#46515b;border-radius:5px;padding:6px 11px;cursor:pointer}
+.filters button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.newslist{padding:0 14px}.newsitem{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:start}
+.newsitem:last-child{border-bottom:0}.thumb{height:56px;border-radius:5px;background:#e8edf0;display:grid;place-items:center;font-size:25px}
+.storytitle{font-size:13px;font-weight:700;line-height:1.65;display:block}.storytitle:hover{color:#a47717}
+.meta{font-size:10px;color:var(--muted);margin-top:5px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tag{font-size:10px;font-weight:700;border-radius:3px;padding:2px 6px;background:#edf2f5;color:#40515e}.tag.gold{background:#fff4d9;color:#916a0d}.tag.oil{background:#e8f1eb;color:#256342}
+.empty,.status{padding:15px;text-align:center;color:var(--muted);font-size:12px}
+.side-note{padding:12px 14px;font-size:11px;color:var(--muted);line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 10px}
+@media(max-width:800px){.topin{align-items:flex-start;flex-direction:column}.nav{width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{white-space:nowrap}.layout{grid-template-columns:1fr}.wrap{margin:12px auto;padding:0 10px}.intro{align-items:flex-start;flex-direction:column}.calframe{height:520px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="brand" href="#"><span class="crown">♛</span><span><h1>KING BROKERS NEWS</h1><small>رؤية أوضح للأسواق العالمية</small></span></a>
+ <nav class="nav"><a class="active" href="#news">الأخبار</a><a href="#calendar">التقويم الاقتصادي</a><a href="#markets">الأسواق</a></nav>
+</div></header>
+<section class="ticker" id="markets"><div class="tickerin">
+ <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+ <script async src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" type="text/javascript">{"symbols":[{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"FX:GBPUSD","title":"GBP/USD"},{"proName":"FX:USDJPY","title":"USD/JPY"},{"proName":"OANDA:XAUUSD","title":"GOLD"},{"proName":"TVC:USOIL","title":"WTI"},{"proName":"TVC:UKOIL","title":"BRENT"}],"showSymbolLogo":true,"isTransparent":false,"displayMode":"adaptive","colorTheme":"light","locale":"en"}</script></div>
+</div></section>
+<main class="wrap">
+ <div class="intro"><div><h2>متابعة الأسواق لحظة بلحظة</h2><p>أخبار العملات والذهب والنفط مع أهم البيانات الاقتصادية.</p></div><div class="eyebrow" id="updated">KING BROKERS • MARKET WATCH</div></div>
+ <div class="layout">
+  <section>
+   <div class="panel" id="calendar"><div class="panelhead"><h3>📅 التقويم الاقتصادي</h3><span class="eyebrow">البيانات والأحداث المؤثرة</span></div><div id="cal">
+    <div class="tradingview-widget-container" style="height:520px;width:100%"><div class="tradingview-widget-container__widget"></div>
+    <script async src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" type="text/javascript">{"colorTheme":"light","isTransparent":false,"width":"100%","height":"520","locale":"ar","importanceFilter":"-1,0,1","currencyFilter":"USD,EUR,GBP,JPY,CHF,AUD,CAD,NZD"}</script></div>
+   </div></div>
+   <div class="panel" id="news"><div class="panelhead"><h3>📰 آخر أخبار الأسواق</h3><span class="eyebrow">تحديث تلقائي</span></div>
+    <div class="filters" id="filters"></div><div class="status" id="status">جارٍ تحميل الأخبار…</div><div class="newslist" id="newslist"></div>
+   </div>
+  </section>
+  <aside>
+   <div class="panel"><div class="panelhead"><h3>📌 متابعة السوق</h3><span class="eyebrow">أسعار ومؤشرات</span></div>
+    <div class="tradingview-widget-container" style="height:440px"><div class="tradingview-widget-container__widget"></div><script async src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" type="text/javascript">{"colorTheme":"light","dateRange":"1D","showChart":true,"locale":"en","width":"100%","height":"440","tabs":[{"title":"Forex","symbols":[{"s":"FX:EURUSD"},{"s":"FX:GBPUSD"},{"s":"FX:USDJPY"}]},{"title":"Metals","symbols":[{"s":"OANDA:XAUUSD"}]},{"title":"Energy","symbols":[{"s":"TVC:USOIL"},{"s":"TVC:UKOIL"}]}],"support_host":"https://www.tradingview.com"}</script></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>عن KING BROKERS</h3></div><div class="side-note">منصة لمتابعة أهم أخبار العملات والذهب والنفط والأحداث الاقتصادية. يتم عرض مصدر كل خبر وتوقيته قدر الإمكان.<br>المحتوى للأغراض المعلوماتية فقط ولا يمثل توصية بالشراء أو البيع.</div></div>
+  </aside>
+ </div>
+ <footer>© KING BROKERS NEWS — جميع الحقوق محفوظة</footer>
+</main>
 <script>
-(function(){
- const dark=matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
- const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";s.async=true;
- s.text=JSON.stringify({colorTheme:dark?"dark":"light",isTransparent:false,width:"100%",height:"500",locale:"ar",importanceFilter:"-1,0,1",currencyFilter:"USD,EUR,GBP,JPY,CHF,AUD,CAD,NZD,CNY"});
- document.getElementById("cal").appendChild(s);
-})();
-const svg=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
-const IMG={
- gold:svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110"><rect width="240" height="110" fill="#0b1b33"/><g fill="#e0b84a"><path d="M40 80l14-22h52l14 22z"/><path d="M110 80l14-22h52l14 22z"/><path d="M75 58l14-22h52l14 22z" fill="#f3d36b"/></g><text x="120" y="101" fill="#e0b84a" font-size="11" text-anchor="middle">XAU / GOLD</text></svg>'),
- currencies:svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110"><rect width="240" height="110" fill="#0b1b33"/><g fill="#e0b84a" font-size="38" font-family="Arial" text-anchor="middle"><text x="78" y="68">$</text><text x="143" y="68">€</text></g><text x="120" y="100" fill="#fff" font-size="11" text-anchor="middle">FOREX / CURRENCIES</text></svg>'),
- oil:svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110"><rect width="240" height="110" fill="#0b1b33"/><path d="M120 18C99 47 82 64 82 79a38 25 0 0 0 76 0c0-15-17-32-38-61z" fill="#e0b84a"/><text x="120" y="104" fill="#fff" font-size="11" text-anchor="middle">BRENT / WTI OIL</text></svg>')
-};
-let news=[],filter="all";
-const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e};
-const labels={currencies:"العملات",gold:"الذهب",oil:"النفط"};
+let allNews=[],active="all";
+const cats=[["all","الكل"],["currencies","💱 العملات"],["gold","🪙 الذهب"],["oil","🛢️ النفط"]];
+const names={currencies:"العملات",gold:"الذهب",oil:"النفط"};
+const icons={currencies:"💱",gold:"🪙",oil:"🛢️"};
 function render(){
- const bar=document.getElementById("fb");bar.replaceChildren();
- [["all","الكل"],["currencies","💱 العملات"],["gold","🪙 الذهب"],["oil","🛢️ النفط"]].forEach(([v,label])=>{const b=el("button",filter===v?"on":"",label);b.onclick=()=>{filter=v;render()};bar.appendChild(b)});
- const grid=document.getElementById("ng");grid.replaceChildren();
- const rows=news.filter(n=>filter==="all"||n.tag===filter).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,60);
- if(!rows.length){grid.appendChild(el("div","empty","لا توجد أخبار منشورة حاليًا في هذا القسم"));return}
+ const fs=document.getElementById("filters");fs.replaceChildren();
+ cats.forEach(([key,label])=>{const b=document.createElement("button");b.textContent=label;b.className=active===key?"on":"";b.onclick=()=>{active=key;render()};fs.appendChild(b)});
+ const list=document.getElementById("newslist");list.replaceChildren();
+ const rows=allNews.filter(n=>active==="all"||n.tag===active).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,60);
+ if(!rows.length){const p=document.createElement("div");p.className="empty";p.textContent="لا توجد أخبار منشورة حاليًا في هذا القسم.";list.appendChild(p);return}
  rows.forEach(n=>{
-  const c=el(n.url?"a":"div","nc");if(n.url){c.href=n.url;c.target="_blank";c.rel="noopener noreferrer"}
-  const im=document.createElement("img");im.alt="";im.loading="lazy";im.src=n.image||IMG[n.tag]||IMG.gold;im.onerror=()=>{im.src=IMG[n.tag]||IMG.gold};c.appendChild(im);
-  const d=el("div");d.appendChild(el("span","tag",labels[n.tag]||"أخبار"));d.appendChild(document.createTextNode(n.title));
-  const date=new Date(n.date);d.appendChild(el("small","",date.toLocaleString("ar-EG",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" • المصدر: "+(n.source||new URL(n.url||location.href).hostname)));
-  c.appendChild(d);grid.appendChild(c);
+  const item=document.createElement("article");item.className="newsitem";
+  const thumb=document.createElement("div");thumb.className="thumb";thumb.textContent=icons[n.tag]||"📰";item.appendChild(thumb);
+  const body=document.createElement("div"),title=n.url?document.createElement("a"):document.createElement("span");
+  title.className="storytitle";title.textContent=n.title||"خبر من الأسواق";
+  if(n.url){title.href=n.url;title.target="_blank";title.rel="noopener noreferrer"}body.appendChild(title);
+  const meta=document.createElement("div");meta.className="meta";
+  const tag=document.createElement("span");tag.className="tag "+(n.tag||"");tag.textContent=names[n.tag]||"أخبار";meta.appendChild(tag);
+  const dt=new Date(n.date);const time=document.createElement("span");time.textContent=(isNaN(dt)?"":dt.toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" • ")+(n.source||"مصدر الخبر");meta.appendChild(time);
+  body.appendChild(meta);item.appendChild(body);list.appendChild(item);
  });
 }
-async function load(){
- try{
-  const r=await fetch("./news.json?updated="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
-  news=await r.json();render();
-  const stamp=new Date(document.lastModified);document.getElementById("lv").textContent="آخر تحديث: "+(isNaN(stamp)?"حسب آخر نشر":stamp.toLocaleString("ar-EG"))+" • يتم فحص الأخبار كل 15 دقيقة";
- }catch(e){document.getElementById("lv").textContent="تعذر تحميل الأخبار حاليًا. سيتم إعادة المحاولة تلقائيًا."}
+async function loadNews(){
+ const status=document.getElementById("status");
+ try{const res=await fetch("./news.json?ts="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("news unavailable");
+  const data=await res.json();allNews=Array.isArray(data)?data:[];
+  render();status.textContent="آخر فحص: "+new Date().toLocaleString("ar-EG")+" • يتم التحديث تلقائيًا";
+  document.getElementById("updated").textContent="آخر تحديث للأخبار: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+ }catch(e){status.textContent="تعذر تحميل الأخبار الآن — سنحاول مرة أخرى تلقائيًا."}
 }
-load();setInterval(load,5*60*1000);
-</script></body></html>
+loadNews();setInterval(loadNews,5*60*1000);
+</script>
+</body></html>
