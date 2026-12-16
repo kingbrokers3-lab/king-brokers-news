@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;bord
 .filters button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
 .newslist{padding:0 14px}.newsitem{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:start}
 .newsitem:last-child{border-bottom:0}.thumb{height:56px;border-radius:5px;background:#e8edf0;display:grid;place-items:center;font-size:25px}
-.storytitle{font-size:13px;font-weight:700;line-height:1.65;display:block}.storytitle:hover{color:#a47717}
+.storytitle{font-size:13px;font-weight:700;line-height:1.65;display:block}.storytitle:hover{color:#a47717}.summary{font-size:12px;color:#596672;line-height:1.8;margin-top:5px}.impact-legend{display:flex;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#fafbfc;border-bottom:1px solid var(--line)}.impact-key{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#4e5963}.impact-dot{width:10px;height:10px;border-radius:3px;display:inline-block}.high{background:#df4545}.medium{background:#ee9d32}.low{background:#e3c44a}.none{background:#9aa3aa}.calendar-help{padding:9px 13px;font-size:11px;color:var(--muted);background:#f8fafb;border-bottom:1px solid var(--line)}
 .meta{font-size:10px;color:var(--muted);margin-top:5px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .tag{font-size:10px;font-weight:700;border-radius:3px;padding:2px 6px;background:#edf2f5;color:#40515e}.tag.gold{background:#fff4d9;color:#916a0d}.tag.oil{background:#e8f1eb;color:#256342}
 .empty,.status{padding:15px;text-align:center;color:var(--muted);font-size:12px}
@@ -74,7 +74,7 @@ function render(){
  const fs=document.getElementById("filters");fs.replaceChildren();
  cats.forEach(([key,label])=>{const b=document.createElement("button");b.textContent=label;b.className=active===key?"on":"";b.onclick=()=>{active=key;render()};fs.appendChild(b)});
  const list=document.getElementById("newslist");list.replaceChildren();
- const rows=allNews.filter(n=>active==="all"||n.tag===active).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,60);
+ const rows=allNews.filter(n=>active==="all"||n.tag===active).sort((a,b)=>new Date(b.date)-new Date(a.date));
  if(!rows.length){const p=document.createElement("div");p.className="empty";p.textContent="لا توجد أخبار منشورة حاليًا في هذا القسم.";list.appendChild(p);return}
  rows.forEach(n=>{
   const item=document.createElement("article");item.className="newsitem";
@@ -82,7 +82,7 @@ function render(){
   const body=document.createElement("div"),title=n.url?document.createElement("a"):document.createElement("span");
   title.className="storytitle";title.textContent=n.title||"خبر من الأسواق";
   if(n.url){title.href=n.url;title.target="_blank";title.rel="noopener noreferrer"}body.appendChild(title);
-  const meta=document.createElement("div");meta.className="meta";
+  if(n.description){const summary=document.createElement("div");summary.className="summary";summary.textContent=n.description;body.appendChild(summary)}\n  const meta=document.createElement("div");meta.className="meta";
   const tag=document.createElement("span");tag.className="tag "+(n.tag||"");tag.textContent=names[n.tag]||"أخبار";meta.appendChild(tag);
   const dt=new Date(n.date);const time=document.createElement("span");time.textContent=(isNaN(dt)?"":dt.toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" • ")+(n.source||"مصدر الخبر");meta.appendChild(time);
   body.appendChild(meta);item.appendChild(body);list.appendChild(item);
