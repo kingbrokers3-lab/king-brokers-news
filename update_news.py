@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
-"""Fetch configured RSS/Atom feeds and publish a static news.json for GitHub Pages."""
+"""Fetch currency, gold and oil RSS feeds for the static King Brokers news site."""
 import json, os, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
 
-FED_DEFAULT = [
-    "https://www.federalreserve.gov/feeds/press_all.xml",
-    "https://www.federalreserve.gov/feeds/speeches.xml",
-]
-GOLD_DEFAULT = ["https://www.kitco.com/rss/gold.xml"]
+FEEDS = {
+    "currencies": [
+        "https://www.fxstreet.com/rss/news",
+        "https://www.dailyfx.com/feeds/market-news",
+    ],
+    "gold": [
+        "https://www.kitco.com/rss/gold.xml",
+    ],
+    "oil": [
+        "https://oilprice.com/rss/main",
+    ],
+}
 
 def local(tag):
     return tag.rsplit("}", 1)[-1].lower()
@@ -28,7 +36,7 @@ def item_link(node):
     return ""
 
 def item_date(node):
-    raw = child_text(node, {"pubdate", "published", "updated", "date"})
+    raw = child_text(node, {"pubdate", "published", "updated", "date", "dc:date"})
     if not raw: return None
     try:
         dt = parsedate_to_datetime(raw)
@@ -39,7 +47,7 @@ def item_date(node):
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 def fetch(url, kind):
-    req = urllib.request.Request(url, headers={"User-Agent":"KingBrokersNews/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0 (compatible; KingBrokersNews/1.0)"})
     try:
         with urllib.request.urlopen(req, timeout=25) as response:
             root = ET.fromstring(response.read())
@@ -53,7 +61,10 @@ def fetch(url, kind):
             for el in node.iter():
                 if local(el.tag) in {"content", "thumbnail", "enclosure"} and el.attrib.get("url"):
                     image=el.attrib["url"]; break
-            out.append({"title":title,"url":item_link(node),"image":image,"date":date,"tag":kind})
+            out.append({
+                "title":title, "url":item_link(node), "image":image,
+                "date":date, "tag":kind, "source":urlparse(url).netloc.replace("www.","")
+            })
         print(f"{kind}: {len(out)} items from {url}")
         return out
     except Exception as exc:
@@ -61,17 +72,19 @@ def fetch(url, kind):
         return []
 
 def main():
-    fed=os.getenv("FED_FEEDS","").strip()
-    gold=os.getenv("GOLD_FEEDS","").strip()
-    feeds=[(u.strip(),"fed") for u in (fed.split(",") if fed else FED_DEFAULT) if u.strip()]
-    feeds += [(u.strip(),"gold") for u in (gold.split(",") if gold else GOLD_DEFAULT) if u.strip()]
     all_items=[]
-    for url,kind in feeds: all_items.extend(fetch(url,kind))
+    for kind, defaults in FEEDS.items():
+        override=os.getenv(kind.upper()+"_FEEDS","").strip()
+        urls=[u.strip() for u in override.split(",") if u.strip()] if override else defaults
+        for url in urls: all_items.extend(fetch(url,kind))
+
     cutoff=datetime.now(timezone.utc)-timedelta(days=30)
     unique={}
     for n in all_items:
         dt=datetime.fromisoformat(n["date"].replace("Z","+00:00"))
-        if dt >= cutoff: unique[n["url"] or (n["tag"]+n["title"])]=n
+        if dt >= cutoff:
+            unique[n["url"] or (n["tag"]+n["title"])]=n
+
     result=sorted(unique.values(),key=lambda x:x["date"],reverse=True)
     with open("news.json","w",encoding="utf-8") as f:
         json.dump(result,f,ensure_ascii=False,indent=2)
