@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>American Scalping Gold | KING BROKERS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:#17212b;font-family:Tahoma,Arial,sans-serif}
+header{background:#101820;color:#fff;border-bottom:3px solid #d5a83b;padding:15px max(16px,calc((100% - 850px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:18px;margin:0}header small{display:block;color:#b8c2ca;font-size:11px;margin-top:4px}
+a{color:#f2c75e;text-decoration:none;font-size:12px}.wrap{max-width:850px;margin:18px auto;padding:0 12px}
+.panel{background:#fff;border:1px solid #dfe5e9;border-radius:10px;overflow:hidden}
+.head{padding:14px 16px;border-bottom:1px solid #e5e9ec;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.head strong{font-size:15px}.status{font-size:11px;color:#75808b}.posts{padding:12px}
+.post{padding:14px 12px;border:1px solid #e7ebee;border-radius:8px;margin-bottom:10px;background:#fff}
+.post:last-child{margin-bottom:0}.post img{width:100%;max-height:520px;object-fit:contain;border-radius:7px;background:#f3f5f6;margin-bottom:10px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}.meta{font-size:10px;color:#75808b;margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.empty{padding:32px 12px;text-align:center;color:#75808b;font-size:13px;line-height:1.9}
+@media(max-width:520px){header{align-items:flex-start}h1{font-size:16px}.head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div><h1>♛ KING BROKERS</h1><small>شاشة القناة المباشرة</small></div><a href="./">العودة للموقع</a></header>
+<main class="wrap"><section class="panel"><div class="head"><strong>🟡 American Scalping Gold</strong><span class="status" id="status">جاري تجهيز الشاشة…</span></div><div class="posts" id="posts"><div class="empty">جارٍ تحميل منشورات القناة…</div></div></section></main>
+<script>
+(async()=>{
+ const root=document.getElementById("posts"),status=document.getElementById("status");
+ const API=(window.KB_CHANNEL_API||"").replace(/\/$/,"");
+ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ if(!API){status.textContent="بانتظار تفعيل الربط";root.innerHTML='<div class="empty">الشاشة جاهزة، لكن استقبال منشورات تيليجرام لم يتم تفعيله بعد.</div>';return;}
+ async function refresh(){try{
+  const r=await fetch(API+"/api/posts",{cache:"no-store"});if(!r.ok)throw Error();
+  const data=await r.json(),items=Array.isArray(data.posts)?data.posts:[];
+  root.replaceChildren();
+  if(!items.length)root.innerHTML='<div class="empty">لا توجد منشورات مستلمة حتى الآن.</div>';
+  items.forEach(p=>{const article=document.createElement("article");article.className="post";
+   const media=p.photo?'<img src="'+esc(API+"/api/media/"+encodeURIComponent(p.photo))+'" alt="">':"";
+   article.innerHTML=media+'<div class="body">'+esc(p.text||p.caption||"")+'</div><div class="meta"><span>American Scalping Gold</span><span>'+esc(new Date(p.date).toLocaleString("ar-EG"))+'</span></div>';
+   root.appendChild(article);
+  });
+  status.textContent="● متصل • تحديث تلقائي كل 3 ثوانٍ";
+ }catch(e){status.textContent="تعذر الاتصال بخدمة المزامنة";}}
+ refresh();setInterval(refresh,3000);
+})();
+</script></body></html>
