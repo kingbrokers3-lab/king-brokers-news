@@ -48,6 +48,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 10px}
  <div class="intro"><div><h2>مركز الأخبار والتحليل الاقتصادي</h2><p>آخر تطورات العملات والذهب والطاقة، مع الأجندة الاقتصادية ومتابعة الأسواق في مكان واحد.</p></div><div class="eyebrow" id="updated">KING BROKERS • MARKET WATCH</div></div>
  <div class="layout">
   <section>
+
+   <div class="panel" id="american-scalping-gold">
+    <div class="panelhead"><h3>🟡 American Scalping Gold</h3><span class="eyebrow" id="asg-live">في انتظار ربط المصدر</span></div>
+    <div class="side-note">منشورات القناة الأصلية تظهر هنا تلقائيًا بعد تشغيل خدمة الربط وإضافة بوت KING BROKERS كمسؤول في القناة.</div>
+    <div id="asg-posts"><div class="empty">خدمة المزامنة لم تُفعّل بعد.</div></div>
+   </div>
    <div class="panel" id="news"><div class="panelhead"><h3>📰 آخر الأخبار والأسواق العالمية</h3><span class="eyebrow">آخر الأخبار المنشورة</span></div>
     <div class="filters" id="filters"></div><div class="status" id="status">جارٍ تحميل الأخبار…</div><div class="newslist" id="newslist"></div>
    </div>
@@ -99,4 +105,31 @@ async function loadNews(){
 }
 loadNews();setInterval(loadNews,5*60*1000);
 </script>
+
+<script>
+(async function(){
+ const root=document.getElementById("asg-posts"),live=document.getElementById("asg-live");
+ if(!root||!live)return;
+ const API=(window.KB_CHANNEL_API||"").replace(/\/$/,"");
+ if(!API){live.textContent="بانتظار إعداد رابط الخدمة";return;}
+ function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ async function refresh(){
+  try{
+   const r=await fetch(API+"/api/posts",{cache:"no-store"});if(!r.ok)throw Error();
+   const data=await r.json();const posts=Array.isArray(data.posts)?data.posts:[];
+   root.replaceChildren();
+   if(!posts.length){root.innerHTML='<div class="empty">لم تصل منشورات من القناة حتى الآن.</div>';}
+   posts.forEach(p=>{
+    const card=document.createElement("article");card.className="newsitem";card.style.gridTemplateColumns="1fr";
+    let media=p.photo?'<img src="'+esc(API+"/api/media/"+encodeURIComponent(p.photo))+'" alt="" style="width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:#f3f5f6">':"";
+    card.innerHTML=media+'<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9">'+esc(p.text||p.caption||"")+'</div><div class="meta"><span class="tag gold">American Scalping Gold</span><span>'+esc(new Date(p.date).toLocaleString("ar-EG"))+'</span></div>';
+    root.appendChild(card);
+   });
+   live.textContent="● متصل • تحديث تلقائي";
+  }catch(e){live.textContent="تعذر الاتصال بخدمة المزامنة";}
+ }
+ refresh();setInterval(refresh,3000);
+})();
+</script>
+
 </body></html>
