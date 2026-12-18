@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KING BROKERS CHAT</title>
+<style>
+:root{--bg:#0e1621;--panel:#17212b;--panel2:#202b36;--line:#293744;--text:#e8eef4;--muted:#8b9baa;--blue:#2b9ed8;--green:#35c78a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;height:100vh}
+.app{height:100vh;display:grid;grid-template-columns:340px 1fr;max-width:1400px;margin:auto;background:var(--panel)}
+.sidebar{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.top{height:64px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.5px;color:#fff}.brand span{color:var(--blue)}
+.tabs{display:flex;padding:8px;gap:6px;border-bottom:1px solid var(--line)}
+.tabs button,.nav button{background:transparent;color:var(--muted);border:0;padding:10px;border-radius:8px;cursor:pointer;font-size:14px}
+.tabs button.active,.nav button.active{background:var(--panel2);color:#fff}
+.search{margin:12px;padding:11px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:#fff;outline:none}
+.section-label{padding:8px 16px;color:var(--muted);font-size:12px}
+.person{display:flex;gap:12px;padding:12px 16px;align-items:center;cursor:pointer;border-bottom:1px solid #25323e}
+.person:hover,.person.selected{background:var(--panel2)}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#285b79;color:white;font-weight:bold;position:relative;flex:none}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--panel);bottom:0;left:0}
+.person-info{min-width:0;flex:1}.person-info b{display:block;font-size:14px}.person-info small{color:var(--muted);display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{display:flex;flex-direction:column;min-width:0;background:#0e1621}
+.chat-head{height:64px;display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.chat-head small{display:block;color:var(--green);margin-top:4px}
+.messages{flex:1;padding:24px;overflow:auto;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top,#182635 0%,#0e1621 65%)}
+.bubble{max-width:min(70%,520px);padding:11px 14px;border-radius:14px;background:#202f3d;line-height:1.6;align-self:flex-start}
+.bubble.mine{background:#245b76;align-self:flex-end}.time{display:block;text-align:left;color:#b4c5d1;font-size:10px;margin-top:5px}
+.composer{padding:14px 18px;display:flex;gap:10px;border-top:1px solid var(--line);background:var(--panel)}
+.composer input{flex:1;min-width:0;background:var(--panel2);border:0;border-radius:24px;padding:13px 17px;color:white;outline:none}
+.send{border:0;border-radius:50%;width:44px;height:44px;background:var(--blue);color:white;font-size:19px;cursor:pointer}
+.page{display:none;flex:1;overflow:auto;padding:22px}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 8px}.muted{color:var(--muted);line-height:1.7}
+.mobile-menu{display:none;background:none;border:0;color:white;font-size:22px}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:none}.sidebar.show{display:flex;position:absolute;inset:0;z-index:5}.main{height:100vh}.mobile-menu{display:block}.bubble{max-width:88%}.chat-head{padding:10px 12px}}
+</style></head><body>
+<div class="app"><aside class="sidebar" id="sidebar">
+<div class="top"><div class="brand">KING <span>BROKERS</span> CHAT</div><span style="color:var(--muted)">⋮</span></div>
+<div class="tabs nav"><button class="active" data-page="chats">المحادثات</button><button data-page="contacts">الأعضاء</button><button data-page="profile">حسابي</button></div>
+<input class="search" id="search" placeholder="بحث عن شخص أو محادثة...">
+<div id="chatlist"><div class="section-label">متصلون الآن · 3</div>
+<div class="person selected" data-name="أحمد محمد" data-msg="أهلاً بيك في KING BROKERS CHAT"><div class="avatar">أ<span class="dot"></span></div><div class="person-info"><b>أحمد محمد</b><small>أهلاً بيك في KING BROKERS CHAT</small></div></div>
+<div class="person" data-name="زائر 1024" data-msg="هل الموقع شغال؟"><div class="avatar">ز<span class="dot"></span></div><div class="person-info"><b>زائر 1024</b><small>هل الموقع شغال؟</small></div></div>
+<div class="person" data-name="زائر 1025" data-msg="مرحباً"><div class="avatar">ز<span class="dot"></span></div><div class="person-info"><b>زائر 1025</b><small>مرحباً</small></div></div>
+<div class="section-label">كل المحادثات</div><div class="person" data-name="دعم KING BROKERS" data-msg="أهلاً، كيف نقدر نساعدك؟"><div class="avatar">K</div><div class="person-info"><b>دعم KING BROKERS</b><small>أهلاً، كيف نقدر نساعدك؟</small></div></div></div>
+<div class="page" id="contacts"><h2>الأعضاء المتصلون</h2><div class="card">🟢 أحمد محمد <span class="muted">— متصل الآن</span></div><div class="card">🟢 زائر 1024 <span class="muted">— متصل الآن</span></div><div class="card">🟢 زائر 1025 <span class="muted">— متصل الآن</span></div><p class="muted">هذه أسماء تجريبية للمعاينة فقط.</p></div>
+<div class="page" id="profile"><h2>حسابي</h2><div class="card"><div class="avatar">ز</div><h3>زائر جديد</h3><p class="muted">رقمك التعريفي: KB-1026</p><p class="muted">حالة الظهور: متصل</p></div></div>
+</aside><main class="main"><div class="chat-head"><button class="mobile-menu" id="menu">☰</button><div class="avatar" id="headAvatar">أ<span class="dot"></span></div><div><b id="headName">أحمد محمد</b><small>متصل الآن</small></div></div>
+<div class="messages" id="messages"><div class="bubble">أهلاً بيك في KING BROKERS CHAT 👋<span class="time">6:00 م</span></div><div class="bubble mine">أهلاً! دي معاينة شكل الموقع.<span class="time">6:01 م</span></div><div class="bubble">تقدر تختار أي شخص من القائمة وتبدأ محادثة تجريبية.<span class="time">6:02 م</span></div></div>
+<div class="composer"><input id="message" placeholder="اكتب رسالة..."><button class="send" id="send">➤</button></div></main></div>
+<script>
+const people=[...document.querySelectorAll('.person')],messages=document.getElementById('messages');
+people.forEach(p=>p.addEventListener('click',()=>{people.forEach(x=>x.classList.remove('selected'));p.classList.add('selected');document.getElementById('headName').textContent=p.dataset.name;document.getElementById('headAvatar').textContent=p.dataset.name[0];messages.innerHTML='<div class="bubble">'+p.dataset.msg+'<span class="time">الآن</span></div>';document.getElementById('sidebar').classList.remove('show')}));
+document.getElementById('send').onclick=send;document.getElementById('message').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function send(){let i=document.getElementById('message'),v=i.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble mine';b.textContent=v;let t=document.createElement('span');t.className='time';t.textContent='الآن';b.append(t);messages.append(b);messages.scrollTop=messages.scrollHeight;i.value=''}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');let page=b.dataset.page;document.getElementById('chatlist').style.display=page==='chats'?'block':'none';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));if(page!=='chats')document.getElementById(page).classList.add('active')});
+document.getElementById('search').addEventListener('input',e=>people.forEach(p=>p.style.display=p.dataset.name.includes(e.target.value)?'flex':'none'));
+document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('show');
+</script></body></html>
